@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e101b">
+  <meta name="description" content="Research by Yang Hu on data-efficient protein prediction, model uncertainty, and generalization.">
+  <title>Research — Yang Hu</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner shell">
+      <a class="wordmark" href="./index.html" aria-label="Yang Hu, home">Y<span>H</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./research.html" aria-current="page">Research</a>
+        <a href="./index.html#about">About</a>
+        <a class="nav-contact" href="./index.html#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="research-main">
+    <section class="research-hero shell" aria-labelledby="research-title">
+      <div>
+        <p class="eyebrow">Chavez Lab <span></span> UC San Diego</p>
+        <h1 id="research-title">Protein models<br>in practice</h1>
+        <p>My work focuses on what models can learn from sparse experimental data and how their predictions can inform the next round of experiments.</p>
+      </div>
+      <figure class="research-photo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Protein_crystals_grown_in_space.jpg" alt="A collage of crystals imaged under polarized light" width="2400" height="3000" fetchpriority="high">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:Protein_crystals_grown_in_space.jpg">NASA / A. McPherson</a></figcaption>
+      </figure>
+    </section>
+
+    <div class="shell research-grid">
+      <nav class="research-nav" aria-label="Research topics">
+        <a href="#limited-data">Limited data</a>
+        <a href="#uncertainty">Uncertainty</a>
+        <a href="#generalization">Generalization</a>
+      </nav>
+      <div class="research-articles">
+        <article id="limited-data" class="research-article">
+          <p class="eyebrow">UC Scholars <span></span> 2025</p>
+          <h2>Protein prediction with limited data</h2>
+          <p>Measuring protein variants in the lab takes time. I wanted to know how consistently a model could rank unmeasured variants as more examples became available, and whether its confidence estimates would be dependable.</p>
+          <p>I developed Python and PyTorch benchmarks for OptiProt, regression baselines, and zero-shot models using deep mutational scanning datasets for DNAJB6 and cgreGFP. I compared repeated trials across five training set sizes.</p>
+
+          <div class="study-design">
+            <h3>Measured variants per training set</h3>
+            <ul class="study-sizes" aria-label="Five sample sizes used in the benchmark">
+              <li>64</li>
+              <li>128</li>
+              <li>256</li>
+              <li>512</li>
+              <li>1,024</li>
+            </ul>
+          </div>
+
+          <h3>What I found</h3>
+          <p>OptiProt’s rankings became more consistent across trials as the training sets grew. The reliability of its uncertainty estimates varied between the two protein datasets.</p>
+          <div class="presentation">
+            <p class="eyebrow">Conference presentation</p>
+            <p>Y. Hu, B. Albert, and A. Chavez. <cite>Synthetic Data for Data-Efficient Protein Optimization.</cite> UC San Diego Summer Research Conference, August 2025.</p>
+          </div>
+        </article>
+
+        <article id="uncertainty" class="research-article">
+          <p class="eyebrow">Model evaluation</p>
+          <h2>Does confidence track error?</h2>
+          <p>I examine whether variants the model predicts with greater confidence tend to have smaller errors. I also studied how choices about handling repeated measurements and combining model estimates change the apparent reliability of predictions for TrpB.</p>
+          <p>The practical question is whether uncertainty helps experimentalists prioritize which candidates to test when they can measure only a few.</p>
+        </article>
+
+        <article id="generalization" class="research-article">
+          <p class="eyebrow">Generalization</p>
+          <h2>Beyond the training range</h2>
+          <p>A useful model needs to find candidates that could perform better than variants already measured. I evaluated predictions on variants with fitness values outside the training range and examined how model rankings changed with the amount of training data.</p>
+          <p>I’m interested in whether information about protein structure and evolution can improve predictions for variants outside the range of existing measurements.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Get in touch</h2>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:yah026@ucsd.edu">yah026@ucsd.edu</a>
+        <a href="https://github.com/YoungHu2023">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
