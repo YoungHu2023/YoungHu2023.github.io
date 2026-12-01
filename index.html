@@ -1,34 +1,117 @@
-// snippet-start:[s3.JavaScript.cross-service.frontendV3]
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <script type="text/javascript" src="./main.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e101b">
+  <meta name="description" content="Yang Hu studies protein function, uncertainty, and deep learning for biology at UC San Diego.">
+  <title>Yang Hu — Computational Biology</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site.js" defer></script>
 </head>
 <body>
-<h1>Submit an item to an Amazon DynamoDB Table</h1>
-<p>Enter a value for each attribute and choose Submit. The ID must be a numerical value. </p>
-<table style="width:100%">
-    <tr>
-        <td>ID:</td>
-        <td><input type="text" id="id" name="id"/></td>
-    </tr>
-    <tr>
-        <td>Title:</td>
-        <td><input type="text" id="title" name="title"/></td>
-    </tr>
-    <tr>
-        <td>Name:</td>
-        <td><input type="text" id="name" name="name"/></td>
-    </tr>
-    <tr>
-        <td>Body:</td>
-        <td><input type="text" id="body" name="body"/></td>
-    </tr>
-        <td></td>
-        <td><button type="button" onclick="submitData();">Submit</button></td>
-        <script src="./main.js"></script>
-    </tr>
-</table>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="site-header-inner shell">
+      <a class="wordmark" href="./index.html" aria-label="Yang Hu, home">Y<span>H</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./research.html">Research</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="reading-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-affiliation">UC San Diego <span></span> Chavez Lab</p>
+        <h1 id="hero-title"><span>Yang</span> <span>Hu</span></h1>
+        <p class="hero-field">Computational biology &amp; AI for science</p>
+        <p class="hero-description">I use deep learning to predict protein function and ask when those predictions are reliable enough to guide an experiment.</p>
+        <a class="button button-primary" href="#work">Explore my research</a>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="hero-photo">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Protein_crystals_grown_in_space.jpg" alt="Protein crystals in amber, green, and blue under polarized light" width="2400" height="3000" fetchpriority="high">
+        </div>
+        <figcaption>
+          <span>Protein crystals under polarized light</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Protein_crystals_grown_in_space.jpg">NASA / A. McPherson</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="work" class="section work-section" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-intro" data-reveal>
+          <h2 id="work-title">Selected research</h2>
+          <p>How much can a model learn from a small set of measured protein variants?</p>
+        </div>
+
+        <article class="feature-card" data-reveal>
+          <div class="feature-copy">
+            <p class="eyebrow">UC Scholars <span></span> Summer Research Conference, 2025</p>
+            <h3>Protein prediction with limited data</h3>
+            <p>I benchmarked OptiProt and tracked how the amount of training data affected prediction accuracy and confidence in two protein datasets.</p>
+            <a class="text-link" href="./research.html#limited-data">Read the case study</a>
+          </div>
+          <div class="feature-measure">
+            <p class="eyebrow">Training set sizes</p>
+            <p class="feature-range"><span>64</span><span class="range-divider" aria-hidden="true"></span><span class="visually-hidden"> to </span><span>1,024</span></p>
+            <p>measured variants per training set</p>
+          </div>
+        </article>
+
+        <div class="work-list">
+          <article data-reveal>
+            <p class="eyebrow">Model evaluation</p>
+            <h3>Does confidence track error?</h3>
+            <p>I examine whether confident predictions are also more accurate and how that relationship changes across proteins.</p>
+            <a class="text-link" href="./research.html#uncertainty">Read about uncertainty</a>
+          </article>
+          <article data-reveal>
+            <p class="eyebrow">Generalization</p>
+            <h3>Beyond the training range</h3>
+            <p>I test how models rank variants whose measured fitness falls outside the range they saw during training.</p>
+            <a class="text-link" href="./research.html#generalization">Read about generalization</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section" aria-labelledby="about-title">
+      <div class="shell about-grid">
+        <div class="about-intro" data-reveal>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title">From sequence to function</h2>
+        </div>
+        <div class="about-content" data-reveal>
+          <p>I study Mathematics–Computer Science with a minor in Biology at UC San Diego. In Alejandro Chavez’s lab, I build Python and PyTorch benchmarks for protein models and work with experimental datasets to see where their predictions hold up.</p>
+          <p>I’m interested in how protein structure and evolutionary information could improve predictions for variants we haven’t measured yet, and how uncertainty can help decide which experiments to run next.</p>
+          <div class="about-software">
+            <h3>Software</h3>
+            <p>With ACM at UC San Diego, I helped build a web app that turns YouTube travel guides into itineraries and mapped routes.</p>
+            <a class="text-link" href="https://github.com/acmucsd-projects/fa23-ai-team-byte-benders">View the project on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Get in touch</h2>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:yah026@ucsd.edu">yah026@ucsd.edu</a>
+        <a href="https://github.com/YoungHu2023">GitHub</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
-// snippet-end:[s3.JavaScript.cross-service.frontendV3]
