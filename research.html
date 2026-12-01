@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0e101b">
   <meta name="description" content="Research by Yang Hu on data-efficient protein prediction, model uncertainty, and generalization.">
   <title>Research — Yang Hu</title>
+  <link rel="canonical" href="https://younghu2023.github.io/research.html">
   <link rel="stylesheet" href="./styles.css">
   <script src="./site.js" defer></script>
 </head>
@@ -17,18 +18,18 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="./research.html" aria-current="page">Research</a>
         <a href="./index.html#about">About</a>
-        <a class="nav-contact" href="./index.html#contact">Contact</a>
+        <a class="nav-contact" href="#contact">Contact</a>
       </nav>
     </div>
     <div class="reading-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="main" class="research-main">
+  <main id="main" class="research-main" tabindex="-1">
     <section class="research-hero shell" aria-labelledby="research-title">
       <div>
         <p class="eyebrow">Chavez Lab <span></span> UC San Diego</p>
-        <h1 id="research-title">Protein models<br>in practice</h1>
-        <p>My work focuses on what models can learn from sparse experimental data and how their predictions can inform the next round of experiments.</p>
+        <h1 id="research-title">Protein models<br> in practice</h1>
+        <p>I benchmark protein models on limited experimental data and study whether their predictions are reliable enough to guide the next experiment.</p>
       </div>
       <figure class="research-photo">
         <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Protein_crystals_grown_in_space.jpg" alt="A collage of crystals imaged under polarized light" width="2400" height="3000" fetchpriority="high">
@@ -46,8 +47,9 @@
         <article id="limited-data" class="research-article">
           <p class="eyebrow">UC Scholars <span></span> 2025</p>
           <h2>Protein prediction with limited data</h2>
-          <p>Measuring protein variants in the lab takes time. I wanted to know how consistently a model could rank unmeasured variants as more examples became available, and whether its confidence estimates would be dependable.</p>
-          <p>I developed Python and PyTorch benchmarks for OptiProt, regression baselines, and zero-shot models using deep mutational scanning datasets for DNAJB6 and cgreGFP. I compared repeated trials across five training set sizes.</p>
+          <p>Measuring protein variants in the lab takes time. During UC Scholars, I asked how reliably a model could rank unmeasured variants as more experimental measurements became available.</p>
+          <h3 class="research-detail-title">What I tested</h3>
+          <p>I built Python and PyTorch benchmarks to compare our lab’s OptiProt model with statistical baselines and models pretrained on large collections of protein sequences. I ran repeated trials across five training set sizes using deep mutational scanning data for DNAJB6 and cgreGFP.</p>
 
           <div class="study-design">
             <h3>Measured variants per training set</h3>
@@ -61,7 +63,7 @@
           </div>
 
           <h3>What I found</h3>
-          <p>OptiProt’s rankings became more consistent across trials as the training sets grew. The reliability of its uncertainty estimates varied between the two protein datasets.</p>
+          <p>OptiProt’s rankings became more consistent across trials as the training sets grew. The reliability of its uncertainty estimates still differed between DNAJB6 and cgreGFP. I followed up by asking whether more confident predictions also had smaller errors.</p>
           <div class="presentation">
             <p class="eyebrow">Conference presentation</p>
             <p>Y. Hu, B. Albert, and A. Chavez. <cite>Synthetic Data for Data-Efficient Protein Optimization.</cite> UC San Diego Summer Research Conference, August 2025.</p>
@@ -71,21 +73,21 @@
         <article id="uncertainty" class="research-article">
           <p class="eyebrow">Model evaluation</p>
           <h2>Does confidence track error?</h2>
-          <p>I examine whether variants the model predicts with greater confidence tend to have smaller errors. I also studied how choices about handling repeated measurements and combining model estimates change the apparent reliability of predictions for TrpB.</p>
-          <p>The practical question is whether uncertainty helps experimentalists prioritize which candidates to test when they can measure only a few.</p>
+          <p>I compared model confidence with prediction error and tested whether confidence thresholds helped prioritize candidate variants. With TrpB, I also examined how choices about using repeated measurements and combining model estimates affected the relationship.</p>
+          <p>When only a few variants can be measured, I want to know whether those confidence estimates help choose which ones to test.</p>
         </article>
 
         <article id="generalization" class="research-article">
           <p class="eyebrow">Generalization</p>
           <h2>Beyond the training range</h2>
-          <p>A useful model needs to find candidates that could perform better than variants already measured. I evaluated predictions on variants with fitness values outside the training range and examined how model rankings changed with the amount of training data.</p>
-          <p>I’m interested in whether information about protein structure and evolution can improve predictions for variants outside the range of existing measurements.</p>
+          <p>A candidate worth testing may be more active than any variant in a model’s training set. I evaluated rankings on variants whose measured function fell outside the range represented in the training data. I also compared rankings as training set size and limits on the number of mutations changed.</p>
+          <p>My next question is whether protein structure and evolutionary information improve predictions for variants we haven’t measured yet.</p>
         </article>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer id="contact" class="site-footer">
     <div class="shell footer-inner">
       <div>
         <p class="eyebrow">Contact</p>
